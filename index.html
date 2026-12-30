@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sanghyeok Moon</title>
     <meta name="author" content="Sanghyeok Moon" />
-    <meta name="description" content="Sanghyeok Moon's personal website." />
+    <meta name="description" content="Sanghyeok Moon studies applied mathematics and computer engineering at Kyung Hee University and researches KV cache transfer for efficient LLM inference at KAIST's FlexML Lab." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤗</text></svg>" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -37,123 +37,185 @@
       }
 
       a { color: #1772d0; text-decoration: none; }
-      a:hover { color: #f09228; }
+      a:hover { color: #bd5804; }
+      :focus-visible { outline: 2px solid #1772d0; outline-offset: 4px; border-radius: 3px; }
 
       /* Header */
-      .header { display: flex; align-items: center; justify-content: center; gap: 30px; }
-      .header .photo { flex: 0 0 150px; max-width: 150px; margin-top: 22px; }
-      .header .photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border-radius: 50%; display: block; }
-      .header .intro { text-align: center; }
-      .header .intro .icons { margin-top: 10px; font-size: 0; }
-      .header .intro .icons a { font-size: 22px; margin: 0 7px; }
-      .header .intro .contact { margin-top: 10px; font-size: 0.95em; }
+      .header {
+        --portrait-size: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+      }
+      .header .photo {
+        display: block;
+        flex: none;
+        width: var(--portrait-size);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .intro { text-align: center; min-width: 0; }
+      .intro .position { margin: 6px 0 0; text-wrap: balance; }
+      .icons { display: flex; justify-content: center; align-items: center; margin: 8px 0; }
+      .icons a {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 36px; height: 35px; font-size: 22px;
+      }
+      .contact { font-size: 0.95em; }
 
       /* About */
-      .about p { text-align: justify; margin: 8px 0; }
+      .about p { text-align: left; margin: 9px 0; line-height: 1.5; }
 
-      /* Honors / Services / Education / Projects entries */
-      .entries p { margin: 8px 0; }
-      .sub { color: #777; font-size: 0.9em; }
+      /* Keep the same vertical rhythm as the reference publication list. */
+      .awards p { margin: 5px 0; }
+      .pub-item, .presentations p, .project { margin: 12px 0; }
+      .sub { color: #666; font-size: 0.9em; }
 
       /* Experience */
-      .exp-item { display: flex; align-items: flex-start; gap: 24px; margin: 22px 0; }
+      .exp-item { display: flex; align-items: flex-start; gap: 24px; margin: 20px 0; }
       .exp-item .logo {
-        flex: 0 0 90px; width: 90px; height: 44px; margin-top: 24px;
+        flex: 0 0 90px; width: 90px; height: 90px;
         display: flex; align-items: center; justify-content: center;
       }
       .exp-item .logo img { max-width: 90px; max-height: 44px; object-fit: contain; }
-      .exp-item .logo.emblem { flex: 0 0 90px; width: 90px; }
       .exp-item .logo.emblem img { max-width: 87px; max-height: 60px; }
 
-      /* Collapsible research experience */
-      .experience .role {
-        cursor: pointer; display: inline-block;
-        border: 1px solid transparent; border-radius: 8px;
-        padding: 4px 10px; margin-left: -10px;
-        transition: color 0.15s, border-color 0.15s;
+      /* Lab links and topic buttons have separate actions. */
+      .experience .exp-item { margin: 18px 0; }
+      .experience .logo { height: 72px; }
+      .lab-info { flex: 1 1 auto; min-width: 0; }
+      /* The publication filters and lab controls share their idle and active styles. */
+      .pub-btn, .topic-toggle {
+        appearance: none; border: 1px solid #ddd; background: #fff; color: #333;
+        font-family: inherit; font-weight: 450; cursor: pointer;
       }
-      .experience .role:hover { color: #1772d0; }
-      .experience .exp-item.open .role {
+      .pub-btn.active, .topic-toggle[aria-expanded="true"] {
         border-color: #1772d0; color: #1772d0;
         box-shadow: 0 0 0 2px rgba(23, 114, 208, 0.12) inset;
       }
-      .experience .desc { display: none; margin-top: 6px; }
-      .experience .exp-item.open .desc { display: block; }
-      .experience .desc ul { margin: 0; padding-left: 20px; }
+      @media (hover: hover) {
+        .pub-btn:hover, .topic-toggle:hover { border-color: #1772d0; color: #1772d0; }
+      }
+      .lab-heading {
+        display: grid; grid-template-columns: minmax(0, 1fr) 44px;
+        gap: 4px; align-items: center;
+      }
+      .topic-toggle {
+        position: relative; justify-self: center; display: grid; place-items: center;
+        box-sizing: border-box; width: 1.25em; height: 1.25em; padding: 0;
+        border-radius: 4px; font-size: 1em; line-height: 1;
+      }
+      /* Expand only the hit area. Leave room for it beside the advisor link. */
+      .topic-toggle::after {
+        content: ""; position: absolute; width: 44px; height: 44px;
+        top: 50%; left: 50%; transform: translate(-50%, -50%);
+      }
+      .lab-heading + .meta { padding-inline-end: 44px; }
+      .experience .desc[hidden] { display: none; }
+      .experience .role { margin: 0; font-size: 1em; text-wrap: balance; overflow-wrap: break-word; }
+      .experience .role a:hover, .projects a:hover { text-decoration: underline; }
+      .exp-item .meta > span { display: inline-block; }
+      .exp-item .meta > span + span::before { content: "· "; }
+      .experience .desc { font-size: 0.95em; }
+      .experience .desc ul { margin: 7px 0 0; padding-left: 19px; }
       .experience .desc li { margin: 3px 0; }
-      .exp-item .logo i { font-size: 34px; color: #111; }
       .exp-item .role { font-weight: 500; }
-      .exp-item .meta { color: #777; font-size: 0.9em; margin-top: 2px; }
+      .exp-item .meta { color: #666; font-size: 0.9em; margin-top: 2px; }
       .exp-item .desc { margin-top: 5px; }
 
       /* Publications */
       .pub-toggle { display: flex; gap: 8px; margin: 12px 0 6px; }
-      .pub-btn {
-        border: 1px solid #ddd; background: #fff; padding: 6px 12px;
-        border-radius: 8px; cursor: pointer; font-family: inherit;
-        font-weight: 450; font-size: 0.9em; color: #333;
-      }
-      .pub-btn.active {
-        border-color: #1772d0; color: #1772d0;
-        box-shadow: 0 0 0 2px rgba(23, 114, 208, 0.12) inset;
-      }
-      .pub-item { margin: 12px 0; }
+      .pub-btn { padding: 6px 12px; border-radius: 8px; font-size: 0.9em; }
       .pub-item .title { font-weight: 500; }
       .venue { font-weight: 500; }
       .highlight { color: #f09228; font-weight: 500; }
+
+      /* Project titles, summaries and links follow the paper layout. */
+      .project h3 { display: inline; margin: 0; font-size: 1em; font-weight: 500; }
+      .project p { margin: 0; }
+      .project .links { display: block; }
 
       /* Skills */
       .skills p { margin: 5px 0; }
 
       @media (max-width: 600px) {
+        body { padding: 22px 18px 36px; }
         .header { flex-direction: column; gap: 14px; }
-        .header .photo { flex-basis: 60%; max-width: 60%; }
+        .header .photo { width: min(60%, var(--portrait-size)); }
+        .intro .position { max-width: 22em; }
+        .icons a { width: 42px; height: 40px; }
+        .icons { margin: 5px 0; }
+        /* Keep the profile unchanged. Scale section text independently. */
+        h2 { font-size: 1.25rem; line-height: 1.35; }
+        .about p, .education, .experience, #pub-list, .projects,
+        .presentations, .awards, .skills {
+          font-size: 0.875rem; line-height: 1.6; overflow-wrap: anywhere;
+        }
+        .education .role, .lab-heading, .pub-item .title,
+        .presentations strong, .project h3 {
+          font-size: 0.9375rem; line-height: 1.45;
+        }
+        .exp-item .meta, .sub { font-size: 0.8125rem; line-height: 1.55; }
+        .exp-item .desc { font-size: 1em; }
+        .pub-btn { font-size: 0.875rem; }
+        .pub-item .title, .presentations p, .project .heading,
+        .awards p, .skills p { text-wrap: pretty; }
+        .project .heading .sub { white-space: nowrap; }
+        .exp-item { gap: 12px; }
+        .education .logo { flex-basis: 56px; width: 56px; height: 76px; }
+        .education .logo.emblem img { max-width: 56px; max-height: 48px; }
+
+        /* Use the full width for research history, including labs with no logo. */
+        .experience .logo { display: none; }
+        .experience .exp-item { margin: 21px 0; }
+        .experience .desc li { margin: 5px 0; }
+      }
+      @media (max-width: 450px) {
+        .education .logo { display: none; }
+        /* Wrap complete facts. No separator should start the next line. */
+        .exp-item .meta { display: flex; flex-wrap: wrap; column-gap: 1.2em; }
+        .exp-item .meta > span + span::before { content: none; }
+        .experience .lab-heading + .meta { margin-top: 4px; }
       }
     </style>
   </head>
 
   <body>
-    <div class="header">
-      <div class="photo">
-        <img src="assets/img/profile.jpg" alt="Sanghyeok Moon" />
-      </div>
+    <header class="header">
+      <img class="photo" src="assets/img/profile.jpg" width="900" height="900" alt="Sanghyeok Moon" />
       <div class="intro">
         <h1>Sanghyeok Moon</h1>
-        <p style="margin: 6px 0 0">Undergraduate Researcher, Kyung Hee University</p>
-        <div class="icons">
-          <a href="https://scholar.google.com/citations?user=qwextf0AAAAJ&amp;hl=ko" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          <a href="https://github.com/delta9043" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/sanghyeok-moon-7aba283a3/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="mailto:delta9043@khu.ac.kr" title="Email"><i class="fas fa-envelope"></i></a>
-          <a href="assets/pdf/CV_Moon%20Sanghyeok.pdf" title="CV"><i class="ai ai-cv"></i></a>
-        </div>
+        <p class="position">Undergraduate Researcher, KAIST</p>
+        <nav class="icons" aria-label="Profiles and contact">
+          <a href="https://scholar.google.com/citations?user=qwextf0AAAAJ&amp;hl=ko" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+          <a href="https://github.com/delta9043" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/sanghyeok-moon-7aba283a3/" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="mailto:delta9043@khu.ac.kr" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          <a href="assets/pdf/CV_Moon%20Sanghyeok.pdf" aria-label="CV (PDF)" title="CV (PDF)"><i class="ai ai-cv" aria-hidden="true"></i></a>
+        </nav>
         <div class="contact">delta9043 [at] khu.ac.kr</div>
       </div>
-    </div>
+    </header>
 
     <h2>About</h2>
     <div class="about">
       <p>
-        Hi! I am Sanghyeok Moon (문상혁), an undergraduate student at
-        <a href="https://www.khu.ac.kr/">Kyung Hee University</a>, majoring in
-        Applied Mathematics with a double major in Computer Engineering.
-        I am currently an undergraduate researcher at the
-        <a href="https://flexml.kaist.ac.kr/">FlexML Lab</a> in the
-        <a href="https://ee.kaist.ac.kr/en/">KAIST Electrical Engineering</a>,
-        advised by Professor <a href="https://insuhan.github.io/">Insu Han</a>.
+        Hi! I’m Sanghyeok Moon (<span lang="ko">문상혁</span>), an undergraduate researcher in the
+        <a href="https://flexml.kaist.ac.kr/">FlexML Lab</a> at
+        <a href="https://ee.kaist.ac.kr/en/">KAIST</a>, advised by Prof.
+        <a href="https://insuhan.github.io/">Insu Han</a>. I’m pursuing a double major in
+        Applied Mathematics and Computer Engineering at
+        <a href="https://www.khu.ac.kr/">Kyung Hee University</a>.
         Here is my <a href="assets/pdf/CV_Moon%20Sanghyeok.pdf">CV</a>.
       </p>
       <p>
-        My research interests span efficient AI systems, AI agents, and language
-        models. In particular, I am interested in
-        <strong>Efficient AI for Agentic Systems</strong>. My recent research has
-        focused on Efficient preprocessing for AI agent memory, including
-        attention-based approaches to constructing semantically coherent chunk
-        for efficient memory units.
-      </p>
-      <p>
-        I also have a background in mathematical modeling, ranging from
-        agent-based modeling to time-series prediction.
+        I study how language model architectures and AI systems can make inference more efficient.
+        My current work focuses on <strong>KV cache transfer</strong> to reuse computation
+        when processing long contexts. I’ve also studied the robustness and efficiency of
+        decision models, memory systems for LLM agents, and mathematical modeling.
       </p>
     </div>
 
@@ -163,7 +225,7 @@
         <div class="logo emblem"><img src="assets/img/khu-emblem.png" alt="Kyung Hee University" /></div>
         <div>
           <div class="role">B.S. in Applied Mathematics, Kyung Hee University</div>
-          <div class="meta">Mar. 2021 &ndash; Feb. 2027 (expected) &middot; Yongin, Korea</div>
+          <div class="meta"><span>Mar. 2021 &ndash; Aug. 2027 (expected)</span> <span>Yongin, Korea</span></div>
           <div class="desc">
             Double major in Computer Engineering.<br />
             GPA: 4.12 / 4.3 (4.35 / 4.5).
@@ -173,62 +235,71 @@
     </div>
 
     <h2>Research Experience</h2>
-    <p style="font-size: 0.85em; color: #888; margin: 4px 0">For more details, Click the lab name</p>
     <div class="experience">
       <div class="exp-item">
-        <div class="logo emblem"><img src="assets/img/flexml_logo.png" alt="FlexML Lab" /></div>
-        <div>
-          <div class="role">FlexML Lab</div>
-          <div class="meta">Undergraduate Researcher</div>
-          <div class="meta">Advisor: <a href="https://insuhan.github.io/">Prof. Insu Han</a></div>
-          <div class="meta">Sep. 2026 &ndash; Present &middot; KAIST, Daejeon</div>
-          <div class="desc">
+        <div class="logo emblem"><img src="assets/img/flexml_logo.png" alt="" /></div>
+        <div class="lab-info">
+          <div class="lab-heading">
+            <h3 class="role"><a href="https://flexml.kaist.ac.kr/">FlexML Lab</a></h3>
+            <button type="button" class="topic-toggle" aria-expanded="false" aria-controls="flexml" aria-label="Show topics for FlexML Lab" title="Show topics">+</button>
+          </div>
+          <div class="meta"><span>Undergraduate Researcher</span> <span>Advisor: <a href="https://insuhan.github.io/">Prof. Insu Han</a></span></div>
+          <div class="meta"><span>Sep. 2026 &ndash; Present</span> <span>KAIST, Daejeon</span></div>
+          <div class="desc" id="flexml" hidden>
             <ul>
-              <li>TBU</li>
+              <li>KV Cache Transfer for Efficient LLM Inference</li>
+              <li>Robustness and Efficiency of Decision Models</li>
+              <li>Time-Series Modeling</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="exp-item">
-        <div class="logo"><img src="assets/img/EMIL.png" alt="Efficient Multimodal Intelligence Lab" /></div>
-        <div>
-          <div class="role">Efficient Multimodal Intelligence Lab</div>
-          <div class="meta">Undergraduate Researcher</div>
-          <div class="meta">Advisor: <a href="https://www.sunghachoi.com/">Prof. Sungha Choi</a></div>
-          <div class="meta">Mar. 2026 &ndash; Aug. 2026 &middot; Kyung Hee University, Yongin</div>
-          <div class="desc">
+        <div class="logo"><img src="assets/img/EMIL.png" alt="" /></div>
+        <div class="lab-info">
+          <div class="lab-heading">
+            <h3 class="role"><a href="https://emil.khu.ac.kr/">Efficient Multimodal Intelligence Lab</a></h3>
+            <button type="button" class="topic-toggle" aria-expanded="false" aria-controls="emil" aria-label="Show topics for Efficient Multimodal Intelligence Lab" title="Show topics">+</button>
+          </div>
+          <div class="meta"><span>Undergraduate Researcher</span> <span>Advisor: <a href="https://www.sunghachoi.com/">Prof. Sungha Choi</a></span></div>
+          <div class="meta"><span>Mar. 2026 &ndash; Aug. 2026</span> <span>Kyung Hee University, Yongin</span></div>
+          <div class="desc" id="emil" hidden>
             <ul>
-              <li>Memory-Agnostic Input Processing for LLM Agent Memory Systems</li>
+              <li>Memory-Agnostic Input Processing for LLM Agents</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="exp-item">
-        <div class="logo"></div>
-        <div>
-          <div class="role">Nonlinear Dynamics Lab</div>
-          <div class="meta">Undergraduate Researcher</div>
-          <div class="meta">Advisor: <a href="https://sites.google.com/khu.ac.kr/junpyopark">Prof. Junpyo Park</a></div>
-          <div class="meta">Nov. 2025 &ndash; Jun. 2026 &middot; Kyung Hee University, Yongin</div>
-          <div class="desc">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="lab-info">
+          <div class="lab-heading">
+            <h3 class="role"><a href="https://sites.google.com/khu.ac.kr/junpyopark/group-members">Nonlinear Dynamics Lab</a></h3>
+            <button type="button" class="topic-toggle" aria-expanded="false" aria-controls="nonlinear" aria-label="Show topics for Nonlinear Dynamics Lab" title="Show topics">+</button>
+          </div>
+          <div class="meta"><span>Undergraduate Researcher</span> <span>Advisor: <a href="https://sites.google.com/khu.ac.kr/junpyopark">Prof. Junpyo Park</a></span></div>
+          <div class="meta"><span>Nov. 2025 &ndash; Jun. 2026</span> <span>Kyung Hee University, Yongin</span></div>
+          <div class="desc" id="nonlinear" hidden>
             <ul>
-              <li>Echo State Networks (Reservoir Computing) for Time-Series Prediction</li>
+              <li>Time-Series Forecasting with Echo State Networks</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="exp-item">
-        <div class="logo"></div>
-        <div>
-          <div class="role">BioMath Lab</div>
-          <div class="meta">Undergraduate Researcher</div>
-          <div class="meta">Advisor: <a href="https://math.khu.ac.kr/math/user/bbs/BMSR00047/view.do">Prof. Sunmi Lee</a></div>
-          <div class="meta">Jul. 2024 &ndash; Aug. 2025 &middot; Kyung Hee University, Yongin</div>
-          <div class="desc">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="lab-info">
+          <div class="lab-heading">
+            <h3 class="role">BioMath Lab</h3>
+            <button type="button" class="topic-toggle" aria-expanded="false" aria-controls="biomath" aria-label="Show topics for BioMath Lab" title="Show topics">+</button>
+          </div>
+          <div class="meta"><span>Undergraduate Researcher</span> <span>Advisor: <a href="https://khu.elsevierpure.com/en/persons/sunmi-lee/">Prof. Sunmi Lee</a></span></div>
+          <div class="meta"><span>Jul. 2024 &ndash; Aug. 2025</span> <span>Kyung Hee University, Yongin</span></div>
+          <div class="desc" id="biomath" hidden>
             <ul>
-              <li>Agent-Based Modeling of Innovation Diffusion under Social and Political Interactions</li>
-              <li>Construction of Large-Scale COVID-19 Contact-Tracing Networks for Network-Based Reproduction Number (R<sub>t</sub>) Estimation</li>
-              <li>SEIR-ABM Simulations on Multiple Network Topologies to Study the Effects of Outgroup Aversion on Vaccine Hesitancy</li>
+              <li>Agent-Based Modeling of Innovation Diffusion</li>
+              <li>Network-Based Estimation of COVID-19 Reproduction Numbers</li>
+              <li>SEIR–ABM Modeling of Vaccine Hesitancy</li>
             </ul>
           </div>
         </div>
@@ -236,30 +307,29 @@
     </div>
 
     <h2>Publications</h2>
-    <div class="pub-toggle" role="tablist" aria-label="Publications filter">
-      <button id="btn-selected" class="pub-btn" role="tab" aria-selected="false">Selected</button>
-      <button id="btn-all" class="pub-btn active" role="tab" aria-selected="true">All</button>
+    <div class="pub-toggle" role="group" aria-label="Publications filter">
+      <button id="btn-selected" class="pub-btn" type="button" aria-pressed="false" aria-controls="pub-list">Selected</button>
+      <button id="btn-all" class="pub-btn active" type="button" aria-pressed="true" aria-controls="pub-list">All</button>
     </div>
-    <p style="font-size: 0.85em; color: #888; margin: 4px 0">* denotes equal contribution</p>
+    <p class="sub" style="margin: 4px 0">* denotes equal contribution</p>
 
     <div id="pub-list">
       <div class="pub-item selected">
         <div class="title">Innovation Diffusion under Political Identity Polarization: A Contextualized Agent-Based Approach</div>
         Gira Lee*, KangHyun Yoon*, Sang Hun Lim*, <u>Sanghyeok Moon</u>, Sunmi Lee<br />
-        <span class="venue">SAGE Open</span> (2026 <span class="sub">&ndash; SSCI Q1</span>)<br />
-        <a href="#">paper</a>
+        <span class="venue">SAGE Open</span> (2026 <span class="sub">&ndash; SSCI Q1</span>)
       </div>
 
       <div class="pub-item">
         <div class="title">A Novel Approach to Estimating R<sub>t</sub> through Infection Networks: Understanding Regional Transmission Dynamics of COVID-19</div>
         Byul Nim Kim*, Junwoo Jo*, Chunyoung Oh, <u>Sanghyeok Moon</u>, Arsen Abdulali, Sunmi Lee<br />
-        <span class="venue">Frontiers in Public Health</span> (2025 <span class="sub">&ndash; SSCI Q1</span>)<br />
+        <span class="venue">Frontiers in Public Health</span> (2025 <span class="sub">&ndash; SCIE Q1</span>)<br />
         <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1586786/full">paper</a>
       </div>
     </div>
 
     <h2>Research Presentations</h2>
-    <div class="entries">
+    <div class="presentations">
       <p>
         <strong>Impacts of Outgroup Aversion and Vaccine Hesitancy on Pandemic Spread</strong><br />
         <span class="sub">Poster Presentation, JSMB-ASMB, Kyoto, Japan (2025)</span>
@@ -271,60 +341,78 @@
     </div>
 
     <h2>Awards</h2>
-    <div class="entries">
+    <div class="awards">
       <p>
-        <strong>1st Place</strong>, KHU Nexus Innovation Challenge<br />
-        <span class="sub">NXT Cloud &amp; AWS (2026)</span>
+        <strong>1st Place</strong> &mdash; AI &amp; Big Data Challenge, Kyung Hee University (2026)
       </p>
       <p>
-        <strong>Popularity Award</strong>, KHUDA Datathon (KHU&rsquo;DATA)<br />
-        <span class="sub">Kyung Hee University (2024)</span>
+        <strong>1st Place</strong> &mdash; KHU Nexus Innovation Challenge, NXT Cloud &amp; AWS (2026)
+      </p>
+      <p>
+        <strong>Popularity Award</strong> &mdash; KHUDA Datathon (KHU&rsquo;DATA), Kyung Hee University (2024)
+      </p>
+      <p>
+        <strong>1st Place</strong> &mdash; Big Data &amp; AI Data Analysis Competition, Kyung Hee University (2021)
       </p>
     </div>
 
     <h2>Projects</h2>
-    <div class="entries">
-      <p>
-        <strong>Anyting Note</strong> <span class="sub">(2026)</span><br />
-        Built a note-taking service that unifies lecture speech, timestamps, PDF pages,
-        and importance scores into Memory Units, enabling natural-language search and
-        instant navigation to the exact lecture context.<br />
-        <a href="https://github.com/nxtcloud-edu/2026-khuniv-NIC-team08">code</a>
-      </p>
-      <p>
-        <strong>Reasoning Diversity for Self-Distillation</strong> <span class="sub">(2026)</span><br />
-        Evaluated self-distillation objectives for improving reasoning diversity and
-        mitigating strategy collapse in reinforcement learning for LLMs.
-      </p>
-      <p>
-        <strong>RAG-based Legal QA Chatbot</strong> <span class="sub">(2025)</span><br />
-        Developed a legal QA chatbot using LangChain, Chroma, and GPT-4o mini, with
-        retrieval-augmented responses grounded in case-law evidence.<br />
-        <a href="https://github.com/wood-judge/wood-judge-apps">code</a>
-      </p>
-      <p>
-        <strong>ABM-based Simulation of Fertility under Wealth Inequality</strong> <span class="sub">(2025)</span><br />
-        Built an agent-based simulation to analyze how wealth inequality and assortative
-        mating affected marriage and fertility dynamics.<br />
-        <a href="https://github.com/khuda-data/khudata-team10-lowbirth">code</a>
-      </p>
-      <p>
-        <strong>Price Volatility Forecasting in Daejeon</strong> <span class="sub">(2025)</span><br />
-        Built a forecasting pipeline from 10-year regional price data and applied
-        ARIMA/SARIMA models for price volatility prediction.<br />
-        <a href="https://github.com/khuda-data/7th-ML-team2">code</a>
-      </p>
+    <div class="projects">
+      <article class="project">
+        <div class="heading"><h3>Bias-Matrix Editing and Augmentation</h3> <span class="sub">(2026)</span></div>
+        <p>Reducing recall gaps between groups in classifiers trained on LLM embeddings</p>
+        <span class="links"><a href="https://delta9043.github.io/Bias-matrix/" aria-label="Bias-Matrix Editing and Augmentation project page">project page</a> | <a href="https://github.com/delta9043/Bias-matrix" aria-label="Bias-Matrix Editing and Augmentation code">code</a></span>
+      </article>
+      <article class="project">
+        <div class="heading"><h3>Anything Note</h3> <span class="sub">(2026)</span></div>
+        <p>Searchable lecture notes linking spoken explanations to slides and timestamps</p>
+        <span class="links"><a href="https://github.com/nxtcloud-edu/2026-khuniv-NIC-team08" aria-label="Anything Note code">code</a></span>
+      </article>
+      <article class="project">
+        <div class="heading"><h3>Reasoning Diversity for Self-Distillation</h3> <span class="sub">(2026)</span></div>
+        <p>Self-distillation objectives for preserving diverse reasoning strategies in LLMs</p>
+      </article>
+      <article class="project">
+        <div class="heading"><h3>RAG-based Legal QA Chatbot</h3> <span class="sub">(2025)</span></div>
+        <p>Case-law retrieval and question answering with LangChain and Chroma</p>
+        <span class="links"><a href="https://github.com/wood-judge/wood-judge-apps" aria-label="RAG-based Legal QA Chatbot code">code</a></span>
+      </article>
+      <article class="project">
+        <div class="heading"><h3>ABM-based Simulation of Fertility under Wealth Inequality</h3> <span class="sub">(2025)</span></div>
+        <p>Agent-based analysis of wealth inequality, assortative mating, and fertility</p>
+        <span class="links"><a href="https://github.com/khuda-data/khudata-team10-lowbirth" aria-label="ABM-based Simulation of Fertility under Wealth Inequality code">code</a></span>
+      </article>
+      <article class="project">
+        <div class="heading"><h3>Price Volatility Forecasting in Daejeon</h3> <span class="sub">(2025)</span></div>
+        <p>ARIMA/SARIMA forecasting using 10 years of regional price data</p>
+        <span class="links"><a href="https://github.com/khuda-data/7th-ML-team2" aria-label="Price Volatility Forecasting in Daejeon code">code</a></span>
+      </article>
     </div>
 
     <h2>Skills</h2>
     <div class="skills">
       <p><strong>Programming</strong>: Python, SQL</p>
-      <p><strong>LLM</strong>: PyTorch, Transformers, LangChain, Chroma, vLLM</p>
+      <p><strong>Deep Learning</strong>: PyTorch, Hugging Face Transformers</p>
+      <p><strong>LLM Inference &amp; Applications</strong>: vLLM, LangChain, Chroma</p>
+      <p><strong>Data Science</strong>: NumPy, pandas, scikit-learn</p>
       <p><strong>Modeling</strong>: Agent-Based Modeling, SEIR Models, ARIMA/SARIMA, Echo State Networks</p>
-      <p><strong>Tools</strong>: NumPy, pandas, scikit-learn, Git, LaTeX</p>
+      <p><strong>Development Tools</strong>: Git, LaTeX</p>
     </div>
 
     <script>
+      document.querySelectorAll('.topic-toggle').forEach((button) => {
+        const topics = document.getElementById(button.getAttribute('aria-controls'));
+        const lab = button.closest('.lab-heading').querySelector('.role').textContent.trim();
+        button.addEventListener('click', () => {
+          const show = topics.hidden;
+          topics.hidden = !show;
+          button.setAttribute('aria-expanded', String(show));
+          button.textContent = show ? '−' : '+';
+          button.title = show ? 'Hide topics' : 'Show topics';
+          button.setAttribute('aria-label', button.title + ' for ' + lab);
+        });
+      });
+
       (function () {
         const btnSelected = document.getElementById('btn-selected');
         const btnAll = document.getElementById('btn-all');
@@ -336,9 +424,9 @@
             el.style.display = !sel || el.classList.contains('selected') ? '' : 'none';
           });
           btnSelected.classList.toggle('active', sel);
-          btnSelected.setAttribute('aria-selected', sel);
+          btnSelected.setAttribute('aria-pressed', sel);
           btnAll.classList.toggle('active', !sel);
-          btnAll.setAttribute('aria-selected', !sel);
+          btnAll.setAttribute('aria-pressed', !sel);
           try {
             const url = new URL(window.location);
             url.searchParams.set('view', view);
@@ -354,12 +442,6 @@
         const params = new URLSearchParams(window.location.search);
         setView(params.get('view') === 'selected' ? 'selected' : 'all');
       })();
-
-      /* Toggle research-experience descriptions on lab-name click */
-      document.querySelectorAll('.experience .exp-item').forEach((item) => {
-        const role = item.querySelector('.role');
-        if (role) role.addEventListener('click', () => item.classList.toggle('open'));
-      });
     </script>
   </body>
 </html>
